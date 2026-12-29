@@ -12,7 +12,7 @@ Drive right off the grid. Pass the numbered gates in order and cross the checker
 
 Press E to open the track editor. Left drag paints road and right drag erases it. Point at the road and press 0 to move the starting grid, or 1, 2, 3 to move the gates. Put the start on a horizontal straight with space to drive to the right. Give each gate a broad stretch of road and leave room at the top and bottom for timing and controls.
 
-Enter saves the drawing to `out/custom.png` and starts a new race. Q discards the draft. There is one custom drawing slot. Copy the PNG before replacing a design you want to keep. Press B to try the base course and C to return to your custom course.
+Ghost Run loads the included challenge from `matter://challenge/custom.png` until you save a custom drawing. Enter saves the drawing to `out/custom.png` and starts a new race. Q discards the draft. There is one custom drawing slot. Copy the PNG before replacing a design you want to keep. Press B to try the base course and C to return to your custom course.
 
 You can also edit `out/custom.png` in Paint and press F5 in race mode to reload the active course. Use an opaque **1280 × 720** image. Start with the included PNG, use a roughly 100-pixel black brush on white, and keep four distinct colored dots inside the road.
 
@@ -42,7 +42,7 @@ Close Ghost Run before rebuilding. The script keeps existing drawings and replay
 
 ## Follow one brushstroke
 
-1. In `application.cpp`, the berg view receives mouse events. `Track::stroke` in `race.cpp` fills in the pixels between consecutive points. The view reuses the full-size drawing, updating the affected region as the brush moves. Enter encodes that original drawing as a PNG with CA2 imaging.
+1. In `impact.cpp`, the berg view receives mouse events. `Track::stroke` in `race.cpp` fills in the pixels between consecutive points. The view reuses the full-size drawing, updating the affected region as the brush moves. Enter encodes that original drawing as a PNG with CA2 imaging.
 2. `readTrack` asks CA2 to load that file with caching disabled. It maps the image and reads each pixel. Dark pixels and the colored markers become road. A marker's center gives the gate location.
 3. `paintCoast` in `coast.cpp` measures distance from the painted road to generate the island. The view resizes the background once per window size and uses draw2d to paint the cars and timing display over it.
 4. `Race::step` advances the car in 1/120-second increments, checks the same road pixels for collisions and stores each position and heading. CA2 file services save the fastest lap. On the next run the view draws the matching sample from that file.

@@ -32,6 +32,6 @@ This is a small text scanner. It skips comments, script blocks delimited by <? a
 ## Follow one link through the code
 
 - routes.cpp uses standard C++ to locate each anchor and test its file. routes.h holds the source line, target and result in Link.
-- application.cpp registers a berg document, frame and view in init_instance. The view calls scan on creation and on rescan.
+- application.cpp registers a berg document, frame and view in init_instance. The view in impact.cpp calls scan on creation and on rescan.
 - In _001OnDraw, branch uses Link.found to choose cyan or orange. A timer schedules redraws. oval uses draw2d to paint each moving dot. The motion illustrates the link direction.
 - on_click converts the mouse position to layout coordinates and updates the selected row. Try changing warningInk and rebuilding to see the effect.

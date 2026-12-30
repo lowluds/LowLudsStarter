@@ -48,7 +48,6 @@
   </ImportGroup>
   <PropertyGroup>
     <MatterApp>frame-inspector</MatterApp>
-    <TargetName>FrameInspector</TargetName>
     <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup>

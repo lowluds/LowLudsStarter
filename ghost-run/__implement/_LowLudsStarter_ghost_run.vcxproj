@@ -48,7 +48,6 @@
   </ImportGroup>
   <PropertyGroup>
     <MatterApp>ghost-run</MatterApp>
-    <TargetName>GhostRun</TargetName>
     <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -93,8 +92,7 @@
     <StarterFile Include="..\track.png;..\..\_matter\ghost-run\_std\_std\challenge\*.ghost" />
   </ItemGroup>
   <Target Name="CopyStarterFiles" AfterTargets="Build">
-    <Copy SourceFiles="%(StarterFile.Identity)" DestinationFolder="$(TargetDir)"
-          Condition="!Exists('$(TargetDir)%(StarterFile.Filename)%(StarterFile.Extension)')" />
+    <Copy SourceFiles="%(StarterFile.Identity)" DestinationFolder="$(TargetDir)" Condition="!Exists('$(TargetDir)%(StarterFile.Filename)%(StarterFile.Extension)')" />
   </Target>
   <Import Project="..\..\matter.targets" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

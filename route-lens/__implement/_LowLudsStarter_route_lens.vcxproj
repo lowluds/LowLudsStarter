@@ -48,7 +48,6 @@
   </ImportGroup>
   <PropertyGroup>
     <MatterApp>route-lens</MatterApp>
-    <TargetName>RouteLens</TargetName>
     <PreBuildEventUseInBuild>false</PreBuildEventUseInBuild>
   </PropertyGroup>
   <ItemDefinitionGroup>

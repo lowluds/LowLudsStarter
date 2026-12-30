@@ -41,9 +41,10 @@ if /i "%~2"=="-TraceStartup" set "flags=%flags% /DCA2_STARTUP_TRACE=1"
 
 if not exist "%~dp0out\" mkdir "%~dp0out" || exit /b 1
 pushd "%~dp0out" || exit /b 1
-rem This view draws directly and uses no packaged application resources.
-cl.exe %flags% /LD /D_WINDLL ..\application.cpp ..\routes.cpp /Feroute_lens.dll /link %libs% || goto :failed
-cl.exe %flags% ..\main.cpp /FeRouteLens.exe /link /SUBSYSTEM:WINDOWS route_lens.lib %libs% || goto :failed
+call "..\..\pack_matter.cmd" "_matter.zip" route-lens || goto :failed
+rc.exe /nologo /fo matter.res "..\__implement\matter.rc" || goto :failed
+cl.exe %flags% /LD /D_WINDLL ..\application.cpp ..\route_frame.cpp ..\impact.cpp ..\routes.cpp /Feroute_lens.dll /link %libs% || goto :failed
+cl.exe %flags% ..\main.cpp matter.res /FeRouteLens.exe /link /SUBSYSTEM:WINDOWS route_lens.lib %libs% || goto :failed
 
 rem Include runtime plugins as well as the DLLs named by the linker.
 for %%i in ("%bin%\*.dll") do if /i not "%%~nxi"=="app_simple_drawing.dll" if /i not "%%~nxi"=="route_lens.dll" (
@@ -65,4 +66,3 @@ exit /b 1
 popd
 echo Build failed. Check the first error above and close any running copy of Route Lens.
 exit /b 1
-

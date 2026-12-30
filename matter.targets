@@ -1,0 +1,13 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <MatterFile Include="..\..\_matter\$(MatterApp)\_std\_std\**\*" Exclude="..\..\_matter\$(MatterApp)\_std\_std\**\*.ghost" />
+    <MatterFile Include="..\..\..\app\_matter\main\_std\_std\*.dedicatory" />
+    <ResourceCompile Include="matter.rc">
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <Target Name="PackMatter" BeforeTargets="ResourceCompile"
+          Inputs="@(MatterFile);$(MSBuildThisFileDirectory)pack_matter.cmd" Outputs="$(IntDir)_matter.zip">
+    <Exec Command="call ..\..\pack_matter.cmd &quot;$(IntDir)_matter.zip&quot; $(MatterApp)" />
+  </Target>
+</Project>

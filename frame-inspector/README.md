@@ -24,7 +24,7 @@ A prebuilt package can have headers in `include\app` and `include\windows`, impo
 
 ## How it works
 
-| Function in application.cpp | What to look for |
+| Function in impact.cpp | What to look for |
 | --- | --- |
 | `application::init_instance` | Registers the document, frame and view with the factory. The berg document template opens the window. |
 | `view::on_create` and `on_click` | Request a redraw on a timer and convert a click from host to view coordinates. |

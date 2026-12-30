@@ -51,10 +51,11 @@ for %%i in ("%~2" "%~3") do if /i "%%~i"=="-TraceStartup" set "flags=%flags% /DC
 if not exist "%~dp0out\" mkdir "%~dp0out" || exit /b 1
 pushd "%~dp0out" || exit /b 1
 if not exist "track.png" copy /y "..\track.png" . >nul || goto :failed
-if not exist "custom.png" copy /y "..\challenge\custom.png" . >nul || goto :failed
-for %%i in ("..\challenge\*.ghost") do if not exist "%%~nxi" copy /y "%%~fi" . >nul || goto :failed
-cl.exe %flags% /LD /D_WINDLL ..\application.cpp ..\race.cpp ..\coast.cpp /Feghost_run.dll /link %libs% || goto :failed
-cl.exe %flags% ..\main.cpp /FeGhostRun.exe /link /SUBSYSTEM:WINDOWS ghost_run.lib %libs% || goto :failed
+call "..\..\pack_matter.cmd" "_matter.zip" ghost-run || goto :failed
+rc.exe /nologo /fo matter.res "..\__implement\matter.rc" || goto :failed
+for %%i in ("..\..\_matter\ghost-run\_std\_std\challenge\*.ghost") do if not exist "%%~nxi" copy /y "%%~fi" . >nul || goto :failed
+cl.exe %flags% /LD /D_WINDLL ..\application.cpp ..\race_frame.cpp ..\impact.cpp ..\race.cpp ..\coast.cpp /Feghost_run.dll /link %libs% || goto :failed
+cl.exe %flags% ..\main.cpp matter.res /FeGhostRun.exe /link /SUBSYSTEM:WINDOWS ghost_run.lib %libs% || goto :failed
 
 rem Include runtime plugins as well as the DLLs named by the linker.
 for %%i in ("%bin%\*.dll") do if /i not "%%~nxi"=="app_simple_drawing.dll" if /i not "%%~nxi"=="ghost_run.dll" (

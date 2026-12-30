@@ -89,10 +89,10 @@
       <Project>{71BA990A-D613-4E17-AB5C-5273FF2C9C2C}</Project>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <StarterFile Include="..\track.png;..\..\_matter\ghost-run\_std\_std\challenge\*.ghost" />
-  </ItemGroup>
   <Target Name="CopyStarterFiles" AfterTargets="Build">
+    <ItemGroup>
+      <StarterFile Include="..\track.png;..\..\_matter\ghost-run\_std\_std\challenge\*.ghost" />
+    </ItemGroup>
     <Copy SourceFiles="%(StarterFile.Identity)" DestinationFolder="$(TargetDir)"
           Condition="!Exists('$(TargetDir)%(StarterFile.Filename)%(StarterFile.Extension)')" />
   </Target>

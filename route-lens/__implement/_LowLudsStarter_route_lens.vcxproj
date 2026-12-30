@@ -89,12 +89,14 @@
       <Project>{80F15A62-0C99-4012-B1D7-88863589A505}</Project>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <None Include="..\sample\**\*.ds">
-      <Link>sample\%(RecursiveDir)%(Filename)%(Extension)</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+  <Target Name="CopySampleFiles" AfterTargets="Build">
+    <ItemGroup>
+      <SampleFile Include="..\sample\**\*.ds" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SampleFile)"
+          DestinationFiles="@(SampleFile->'$(OutDir)sample\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="..\..\matter.targets" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
